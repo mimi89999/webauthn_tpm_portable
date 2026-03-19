@@ -1,0 +1,16 @@
+{
+    "name": "webauthn-tpm-extension",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "vendor": "mkdir -p src/vendor && cp node_modules/psl/dist/psl.umd.cjs src/vendor/psl.js",
+        "build": "npm run vendor && web-ext build -s src -a dist --overwrite-dest",
+        "lint": "npm run vendor && web-ext lint -s src"
+    },
+    "dependencies": {
+        "psl": "^1.15.0"
+    },
+    "devDependencies": {
+        "web-ext": "^10.0.0"
+    }
+}

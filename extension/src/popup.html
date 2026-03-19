@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>WebAuthn TPM</title>
+  <style>
+    body {
+      width: 360px;
+      padding: 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+    }
+    h2 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+    }
+    h3 {
+      margin: 12px 0 8px 0;
+      font-size: 14px;
+      color: #333;
+    }
+    .status {
+      padding: 8px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      background: #f0f0f0;
+    }
+    .status.ok { background: #d4edda; color: #155724; }
+    .status.error { background: #f8d7da; color: #721c24; }
+    .status.loading { background: #fff3cd; color: #856404; }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn-primary {
+      background: #0066cc;
+      color: white;
+    }
+    .btn-primary:hover { background: #0052a3; }
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+    .btn-secondary:hover { background: #545b62; }
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+    .btn-danger:hover { background: #c82333; }
+    .btn-small {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .section {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+    }
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .message {
+      margin-top: 8px;
+      padding: 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: none;
+    }
+    .message.show { display: block; }
+    .message.success { background: #d4edda; color: #155724; }
+    .message.error { background: #f8d7da; color: #721c24; }
+    .seed-output {
+      word-break: break-all;
+      background: #fffde7;
+      padding: 8px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 11px;
+      margin-top: 8px;
+      display: none;
+    }
+    .seed-output.show { display: block; }
+    
+    /* Discoverable credentials list */
+    .cred-list {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+    .cred-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      margin-bottom: 4px;
+      background: #f8f9fa;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .cred-item:hover {
+      background: #e9ecef;
+    }
+    .cred-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cred-rp {
+      font-weight: 500;
+      color: #333;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cred-user {
+      color: #666;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cred-date {
+      color: #999;
+      font-size: 10px;
+    }
+    .cred-actions {
+      margin-left: 8px;
+    }
+    .empty-state {
+      color: #666;
+      font-style: italic;
+      font-size: 12px;
+      padding: 8px;
+    }
+    .count-badge {
+      background: #6c757d;
+      color: white;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>WebAuthn TPM Portable</h2>
+  
+  <div id="status" class="status loading">Checking status...</div>
+  
+  <div class="section">
+    <label>Provision with Seed</label>
+    <input type="text" id="seedInput" placeholder="Enter 64+ hex chars or generate">
+    <button id="provisionBtn" class="btn-primary">Provision</button>
+    <button id="generateBtn" class="btn-secondary">Generate Seed</button>
+    <div id="seedOutput" class="seed-output"></div>
+    <div id="provisionMsg" class="message"></div>
+  </div>
+  
+  <div class="section">
+    <label>
+      Stored Passkeys
+      <span id="credCount" class="count-badge">0</span>
+    </label>
+    <div id="credList" class="cred-list">
+      <div class="empty-state">No discoverable credentials stored</div>
+    </div>
+    <div id="credMsg" class="message"></div>
+  </div>
+  
+  <div class="section">
+    <label>Clear Provisioning</label>
+    <button id="clearBtn" class="btn-danger">Clear TPM</button>
+    <button id="clearCredsBtn" class="btn-secondary">Clear All Passkeys</button>
+    <div id="clearMsg" class="message"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

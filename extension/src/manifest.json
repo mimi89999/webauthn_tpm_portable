@@ -1,0 +1,50 @@
+{
+    "manifest_version": 3,
+    "name": "WebAuthn TPM Portable",
+    "version": "1.0.0",
+    "description": "Portable WebAuthn credentials backed by TPM",
+
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "webauthn-tpm@lebihan.pl"
+        }
+    },
+
+    "permissions": [
+        "nativeMessaging",
+        "storage"
+    ],
+
+    "host_permissions": [
+        "<all_urls>"
+    ],
+
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "WebAuthn TPM Portable"
+    },
+
+    "background": {
+        "scripts": ["vendor/psl.js", "background.js"],
+        "service_worker": "background.js"
+    },
+
+    "content_scripts": [{
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "run_at": "document_start",
+        "all_frames": true
+    }],
+
+    "web_accessible_resources": [{
+        "resources": ["inject.js"],
+        "matches": ["<all_urls>"]
+    }],
+
+    "icons": {
+        "16": "icons/icon-16.png",
+        "32": "icons/icon-32.png",
+        "48": "icons/icon-48.png",
+        "128": "icons/icon-128.png"
+    }
+}
